@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09051a">
+<title>KOZACZEK RADIO — CLUB EDITION</title>
+<style>
+:root{
+ --bg:#09051a;--panel:#130b2b;--line:#6638a8;--pink:#ff3bd4;
+ --purple:#a56bff;--cyan:#35eaff;--yellow:#ffe77a;--muted:#b7a5d6;
+ --red:#ff647c;--white:#fff7ff;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;color:var(--white);
+ font-family:ui-monospace,Consolas,monospace;
+ background:
+ radial-gradient(ellipse at 15% 10%,#57218a66,transparent 42%),
+ radial-gradient(ellipse at 90% 85%,#073d7466,transparent 45%),
+ linear-gradient(145deg,#09051a,#160725 55%,#050d20);
+}
+button,input{font:inherit}
+.player{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:min(100%,410px);margin:auto;padding:16px;
+ border:1px solid #a56bff99;border-radius:22px;
+ background:linear-gradient(145deg,#21103b,#0b1026 60%,#170825);
+ box-shadow:0 0 12px #a56bff55,0 0 36px #ff3bd433,0 18px 55px #000b,
+ inset 0 0 35px #35eaff0b;
+}
+.player:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(115deg,transparent 15%,#ff3bd40b 45%,transparent 70%);
+ animation:shine 7s linear infinite;
+}
+.player:after{
+ content:"";position:absolute;left:12%;right:12%;top:0;height:2px;
+ background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent);
+ box-shadow:0 0 14px var(--pink);animation:glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes shine{0%{transform:translateX(-80%)}100%{transform:translateX(80%)}}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:1000;letter-spacing:1.5px;font-size:18px;text-shadow:0 0 12px #ff3bd4aa}
+.live{
+ color:#fff;border:1px solid #ff3bd4;border-radius:30px;padding:5px 9px;
+ font-size:9px;white-space:nowrap;background:#ff3bd41a;
+ box-shadow:0 0 12px #ff3bd433;
+}
+.live:before{
+ content:"";display:inline-block;width:7px;height:7px;margin-right:6px;
+ border-radius:50%;background:#ff4d9d;box-shadow:0 0 9px #ff4d9d;
+ animation:blink 1.1s infinite;
+}
+@keyframes blink{50%{opacity:.25}}
+.logo-line{text-align:center;margin:15px 0 2px;color:var(--purple);font-size:9px;letter-spacing:4px}
+.screen{
+ position:relative;margin-top:8px;padding:17px 11px 14px;text-align:center;
+ border:1px solid #7d4bc4;border-radius:14px;
+ background:radial-gradient(ellipse at 50% 0%,#4c1d6b66,transparent 65%),#080719;
+ box-shadow:inset 0 0 24px #a56bff1c,0 0 18px #a56bff22;
+}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px}
+.station{margin-top:9px;min-height:24px;color:var(--yellow);font-weight:900;font-size:18px;overflow-wrap:anywhere;text-shadow:0 0 12px #ffe77a55}
+.detail{margin-top:5px;min-height:16px;color:var(--muted);font-size:11px}
+.status{margin-top:11px;color:#8effc0;font-size:10px;letter-spacing:1.5px}
+.equalizer{height:27px;display:flex;align-items:center;justify-content:center;gap:4px;margin:12px auto 0}
+.equalizer i{display:block;width:4px;height:7px;border-radius:5px;background:linear-gradient(var(--cyan),var(--pink));box-shadow:0 0 8px #35eaff88;animation:bars .8s ease-in-out infinite alternate}
+.equalizer i:nth-child(2n){animation-duration:.55s}.equalizer i:nth-child(3n){animation-duration:1s}.equalizer i:nth-child(4n){animation-delay:.2s}
+@keyframes bars{from{height:5px}to{height:25px}}
+.controls{display:flex;align-items:center;justify-content:center;gap:15px;margin:15px 0 13px}
+.icon-btn{
+ width:43px;height:43px;display:grid;place-items:center;
+ border:1px solid #8e58d1;border-radius:50%;color:#fff;
+ background:linear-gradient(145deg,#291443,#11152d);cursor:pointer;
+ box-shadow:0 0 12px #a56bff22;
+}
+.icon-btn:active,.secondary:active{transform:scale(.97)}
+.play{
+ width:58px;height:58px;color:#170b2a;
+ background:linear-gradient(135deg,#ff7ae8,#a56bff 60%,#35eaff);
+ border:0;font-size:21px;font-weight:900;
+ box-shadow:0 0 15px #ff3bd488,0 0 30px #a56bff55;
+}
+.row{display:flex;align-items:center;gap:9px}
+.volume{margin:5px 2px 13px;color:#d2c2ec;font-size:10px}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.search{display:flex;gap:7px}
+.search input{
+ min-width:0;flex:1;height:39px;padding:0 11px;
+ border:1px solid #7046a8;border-radius:9px;color:#fff;
+ background:#080719;font-size:12px;outline:none;
+}
+.search input:focus{border-color:var(--cyan);box-shadow:0 0 10px #35eaff33}
+.secondary{
+ min-height:39px;padding:0 11px;border:1px solid #8050b5;border-radius:9px;
+ color:#f5eaff;background:linear-gradient(145deg,#291443,#10152b);
+ cursor:pointer;font-size:10px;box-shadow:0 0 10px #a56bff1c;
+}
+.station-list{max-height:165px;overflow:auto;margin-top:10px}
+.station-option{
+ display:block;width:100%;padding:10px;margin-bottom:6px;
+ border:1px solid #382454;border-radius:9px;text-align:left;
+ color:#eee2ff;background:#0b0a1c;cursor:pointer;
+}
+.station-option.selected{border-color:var(--cyan);background:#14203a;box-shadow:inset 0 0 14px #35eaff12,0 0 10px #35eaff22}
+.station-option strong{display:block;font-size:11px;overflow-wrap:anywhere}
+.station-option small{display:block;margin-top:4px;color:#b8a7d1;font-size:9px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px}
+.hint{color:#a997c4;font-size:9px;line-height:1.55}
+.message{min-height:15px;margin-top:9px;color:var(--cyan);font-size:10px}
+.message.error{color:var(--red)}
+@media(max-width:360px){body{padding:8px}.player{padding:12px}.brand{font-size:15px}.secondary{padding:0 8px;font-size:9px}}
+</style>
+</head>
+<body>
+<div class="player" id="kozaczek-player">
+  <div class="top">
+    <div class="brand">KOZACZEK <span style="color:var(--cyan)">// RADIO</span></div>
+    <div class="live">CLUB LIVE</div>
+  </div>
+  <div class="logo-line">★ MUSIC • ENERGY • FREEDOM ★</div>
+  <div class="screen">
+    <div class="eyebrow">INTERNET RADIO</div>
+    <div class="station" id="current-name">Wybierz stację</div>
+    <div class="detail" id="current-detail">Gotowy do odtwarzania</div>
+    <div class="status" id="status">● GOTOWY</div>
+    <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="controls">
+    <button class="icon-btn" id="prev" aria-label="Poprzednia stacja">|◀</button>
+    <button class="icon-btn play" id="play" aria-label="Odtwórz">▶</button>
+    <button class="icon-btn" id="next" aria-label="Następna stacja">▶|</button>
+  </div>
+  <div class="row volume">
+    <span>GŁOŚNOŚĆ</span>
+    <input id="volume" type="range" min="0" max="100" value="75">
+    <span id="volume-value">75%</span>
+  </div>
+  <div class="search">
+    <input id="query" type="search" placeholder="Szukaj rock, jazz, nazwa stacji...">
+    <button class="secondary" id="search">SZUKAJ</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="secondary" id="poland">POLSKIE STACJE</button>
+    <button class="secondary" id="favorites">★ ULUBIONE</button>
+  </div>
+  <div class="station-list" id="station-list"><div class="hint">Ładowanie stacji...</div></div>
+  <div class="footer">
+    <button class="secondary" id="favorite-current">☆ Ulubione</button>
+    <button class="secondary" id="stop">STOP</button>
+  </div>
+  <div class="message" id="message"></div>
+  <div class="hint">KOZACZEK RADIO • CLUB EDITION — automatyczne odzyskiwanie zerwanego strumienia. Pauza Bluetooth pozostaje respektowana.</div>
+</div>
+<audio id="audio" preload="none" playsinline></audio>
+<script>
+(() => {
+"use strict";
+const API_HOSTS = [
+ "https://de1.api.radio-browser.info/json",
+ "https://at1.api.radio-browser.info/json",
+ "https://nl1.api.radio-browser.info/json",
+ "https://fr1.api.radio-browser.info/json"
+];
+const BUILTIN_STATIONS = [
+ {stationuuid:"kozaczek-somafm-live",name:"SomaFM — Main Mix",country:"USA",countrycode:"US",codec:"MP3",bitrate:128,tags:"ambient chillout",url_resolved:"https://ice5.somafm.com/live-128-mp3",lastcheckok:1},
+ {stationuuid:"kozaczek-somafm-lush",name:"SomaFM — Lush",country:"USA",countrycode:"US",codec:"MP3",bitrate:128,tags:"ambient chillout electronic",url_resolved:"https://ice5.somafm.com/lush-128-mp3",lastcheckok:1},
+ {stationuuid:"kozaczek-kexp",name:"KEXP — Seattle",country:"USA",countrycode:"US",codec:"AAC",bitrate:160,tags:"alternative rock indie",url_resolved:"https://kexp.streamguys1.com/kexp160.aac",lastcheckok:1}
+];
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let stations = [], current = null, currentIndex = -1, favorites = [];
+let userPaused = false, stopped = false, retryTimer = null, waitingTimer = null;
+let retryCount = 0, reconnecting = false, stationGeneration = 0, intentionalPause = false;
+const MAX_RETRIES = 8;
+try { favorites = JSON.parse(localStorage.getItem("kozaczekMiniFavorites") || "[]"); if (!Array.isArray(favorites)) favorites = []; } catch { favorites = []; }
+const savedVolume = Number(localStorage.getItem("kozaczekMiniVolume"));
+audio.volume = Number.isFinite(savedVolume) && savedVolume >= 0 && savedVolume <= 1 ? savedVolume : 0.75;
+$("volume").value = Math.round(audio.volume * 100);
+$("volume-value").textContent = $("volume").value + "%";
+function message(text,error=false) {$("message").textContent=text;$("message").classList.toggle("error",error);}
+function setStatus(text) {$("status").textContent="● "+text;}
+function isFavorite(station) {return favorites.some(item=>item.stationuuid===station.stationuuid);}
+function persistFavorites() {try {localStorage.setItem("kozaczekMiniFavorites",JSON.stringify(favorites));} catch {}}
+function updateFavoriteButton() {$("favorite-current").textContent=current&&isFavorite(current)?"★ Usuń z ulubionych":"☆ Dodaj do ulubionych";}
+function clean(list) {
+ const seen=new Set();
+ return list.filter(s=>{if(!s||!s.stationuuid||!s.url_resolved||!/^https:\/\//i.test(s.url_resolved)||s.lastcheckok===0||seen.has(s.stationuuid))return false;seen.add(s.stationuuid);return true;});
+}
+async function api(path) {
+ let lastError;
+ for(const host of API_HOSTS) {
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),7000);
+  try {const response=await fetch(host+path,{headers:{Accept:"application/json"},signal:controller.signal});if(!response.ok)throw new Error("HTTP "+response.status);return await response.json();}
+  catch(error){lastError=error;} finally{clearTimeout(timeout);}
+ }
+ throw lastError||new Error("Brak katalogu");
+}
+function render() {
+ const list=$("station-list");list.replaceChildren();
+ if(!stations.length){const empty=document.createElement("div");empty.className="hint";empty.textContent="Nie znaleziono stacji.";list.append(empty);return;}
+ stations.forEach((station,index)=>{
+  const button=document.createElement("button");button.type="button";
+  button.className="station-option"+(current&&current.stationuuid===station.stationuuid?" selected":"");
+  const name=document.createElement("strong");name.textContent=(isFavorite(station)?"★ ":"")+(station.name||"Nieznana stacja");
+  const meta=document.createElement("small");meta.textContent=[station.country||station.countrycode||"Świat",station.codec,station.bitrate?station.bitrate+" kbps":""].filter(Boolean).join(" · ");
+  button.append(name,meta);button.addEventListener("click",()=>{currentIndex=index;playStation(station);});list.append(button);
+ });
+}
+async function searchStations(query="",country="") {
+ setStatus("SZUKAM STACJI");message("Pobieranie listy...");$("station-list").replaceChildren();
+ try {
+  let path="/stations/search?hidebroken=true&is_https=true&order=clickcount&reverse=true&limit=60";
+  if(query)path+="&name="+encodeURIComponent(query);if(country)path+="&countrycode="+encodeURIComponent(country);
+  const found=clean(await api(path));
+  const builtins=BUILTIN_STATIONS.filter(s=>{if(country&&s.countrycode!==country)return false;if(query&&!(s.name+" "+s.tags).toLowerCase().includes(query.toLowerCase()))return false;return true;});
+  stations=clean([...found,...builtins]);render();setStatus(stations.length+" STACJI");message(stations.length?"Wybierz stację z listy.":"Brak wyników.");
+ } catch(error) {
+  stations=clean(BUILTIN_STATIONS.filter(s=>{if(country&&s.countrycode!==country)return false;if(query&&!(s.name+" "+s.tags).toLowerCase().includes(query.toLowerCase()))return false;return true;}));
+  render();
+  if(stations.length){setStatus("TRYB AWARYJNY");message("Katalog niedostępny. Stacje awaryjne.",true);}
+  else{setStatus("BRAK POŁĄCZENIA");message("Sprawdź połączenie internetowe.",true);}
+ }
+}
+function clearRecoveryTimers(){clearTimeout(retryTimer);clearTimeout(waitingTimer);retryTimer=null;waitingTimer=null;}
+function scheduleReconnect(reason,immediate=false) {
+ if(!current||userPaused||stopped||reconnecting||retryTimer)return;
+ if(!navigator.onLine){setStatus("BRAK INTERNETU");message("Oczekiwanie na powrót internetu...");return;}
+ if(retryCount>=MAX_RETRIES){setStatus("BRAK POŁĄCZENIA");message("Nie udało się odzyskać transmisji. Naciśnij PLAY, aby spróbować ponownie.",true);return;}
+ retryCount++;const delay=immediate?0:Math.min(2000*Math.pow(2,retryCount-1),30000);
+ setStatus("PONOWNE ŁĄCZENIE "+retryCount);message(reason+" — ponawianie za "+Math.ceil(delay/1000)+" s");
+ const generation=stationGeneration;
+ retryTimer=setTimeout(async()=>{
+  retryTimer=null;if(generation!==stationGeneration||userPaused||stopped||!current)return;
+  if(!navigator.onLine){setStatus("BRAK INTERNETU");message("Oczekiwanie na powrót internetu...");return;}
+  reconnecting=true;intentionalPause=true;audio.pause();intentionalPause=false;audio.src=current.url_resolved;audio.load();
+  try{await audio.play();}catch(error){reconnecting=false;scheduleReconnect("Nie udało się odzyskać streamu");}
+ },delay);
+}
+async function playStation(station) {
+ if(!station)return;clearRecoveryTimers();stationGeneration++;current=station;userPaused=false;stopped=false;retryCount=0;reconnecting=false;
+ $("current-name").textContent=station.name||"Nieznana stacja";
+ $("current-detail").textContent=[station.country||station.countrycode||"Internet radio",station.codec,station.bitrate?station.bitrate+" kbps":""].filter(Boolean).join(" · ");
+ setStatus("ŁĄCZENIE...");message("");render();updateFavoriteButton();audio.src=station.url_resolved;audio.load();
+ try{await audio.play();}catch(error){reconnecting=false;scheduleReconnect("Nie udało się uruchomić stacji");}
+}
+function manualPlay() {
+ if(!current){if(stations.length)playStation(stations[0]);else message("Najpierw wybierz stację.");return;}
+ if(audio.paused||stopped){userPaused=false;stopped=false;retryCount=0;clearRecoveryTimers();if(!audio.src)audio.src=current.url_resolved;audio.play().catch(()=>scheduleReconnect("Nie można wznowić"));}
+ else{userPaused=true;clearRecoveryTimers();audio.pause();}
+}
+function step(direction){if(!stations.length)return;currentIndex=(currentIndex+direction+stations.length)%stations.length;playStation(stations[currentIndex]);}
+$("search").addEventListener("click",()=>searchStations($("query").value.trim()));
+$("query").addEventListener("keydown",event=>{if(event.key==="Enter")searchStations($("query").value.trim());});
+$("poland").addEventListener("click",()=>searchStations("","PL"));
+$("favorites").addEventListener("click",()=>{stations=clean(favorites.slice());currentIndex=current?stations.findIndex(s=>s.stationuuid===current.stationuuid):-1;render();setStatus(stations.length+" ULUBIONYCH");message(stations.length?"Twoje zapisane stacje.":"Nie masz jeszcze ulubionych.");});
+$("play").addEventListener("click",manualPlay);
+$("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
+$("stop").addEventListener("click",()=>{userPaused=true;stopped=true;clearRecoveryTimers();intentionalPause=true;audio.pause();audio.removeAttribute("src");audio.load();intentionalPause=false;setStatus("STOP");$("play").textContent="▶";message("Odtwarzanie zatrzymane.");});
+$("favorite-current").addEventListener("click",()=>{
+ if(!current){message("Najpierw wybierz stację.");return;}
+ const index=favorites.findIndex(s=>s.stationuuid===current.stationuuid);
+ if(index>=0)favorites.splice(index,1);else favorites.push(current);
+ persistFavorites();updateFavoriteButton();render();message(index>=0?"Usunięto z ulubionych.":"Dodano do ulubionych.");
+});
+$("volume").addEventListener("input",event=>{audio.volume=Number(event.target.value)/100;$("volume-value").textContent=event.target.value+"%";try{localStorage.setItem("kozaczekMiniVolume",String(audio.volume));}catch{}});
+audio.addEventListener("playing",()=>{clearTimeout(waitingTimer);retryCount=0;reconnecting=false;setStatus("NA ŻYWO");$("play").textContent="Ⅱ";message("Odtwarzanie aktywne.");});
+audio.addEventListener("pause",()=>{$("play").textContent="▶";if(!stopped&&!userPaused&&!intentionalPause){setStatus("PAUZA");message("Odtwarzanie wstrzymane przez urządzenie.");}});
+audio.addEventListener("waiting",()=>{if(userPaused||stopped)return;setStatus("BUFOROWANIE");clearTimeout(waitingTimer);waitingTimer=setTimeout(()=>{if(!userPaused&&!stopped)scheduleReconnect("Zawieszenie strumienia");},15000);});
+audio.addEventListener("stalled",()=>{if(userPaused||stopped)return;setStatus("UTRATA STRUMIENIA");clearTimeout(waitingTimer);waitingTimer=setTimeout(()=>{if(!userPaused&&!stopped)scheduleReconnect("Strumień przestał odpowiadać");},12000);});
+audio.addEventListener("error",()=>{if(userPaused||stopped||!current)return;setStatus("BŁĄD STREAMU");reconnecting=false;scheduleReconnect("Błąd transmisji");});
+audio.addEventListener("ended",()=>{if(userPaused||stopped||!current)return;reconnecting=false;scheduleReconnect("Transmisja zakończona");});
+window.addEventListener("offline",()=>{clearRecoveryTimers();reconnecting=false;if(!userPaused&&!stopped){setStatus("BRAK INTERNETU");message("Oczekiwanie na internet...");}});
+window.addEventListener("online",()=>{if(!userPaused&&!stopped&&current){clearRecoveryTimers();reconnecting=false;retryCount=0;scheduleReconnect("Internet powrócił",true);}});
+if("mediaSession" in navigator){
+ try{
+  if("MediaMetadata" in window)navigator.mediaSession.metadata=new MediaMetadata({title:"KOZACZEK RADIO",artist:"Internet Radio",album:"KOZACZEK"});
+  navigator.mediaSession.setActionHandler("play",()=>{userPaused=false;stopped=false;if(current){clearRecoveryTimers();audio.play().catch(()=>scheduleReconnect("Wznawianie Bluetooth"));}});
+  navigator.mediaSession.setActionHandler("pause",()=>{userPaused=true;clearRecoveryTimers();audio.pause();});
+  navigator.mediaSession.setActionHandler("nexttrack",()=>step(1));navigator.mediaSession.setActionHandler("previoustrack",()=>step(-1));
+ }catch(error){}
+}
+updateFavoriteButton();searchStations();
+})();
+</script>
+</body>
+</html>
